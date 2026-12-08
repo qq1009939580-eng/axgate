@@ -1,0 +1,9 @@
+Package: com.axgate.gate
+Name: AXGate
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Card-key activation gate (injected dylib)
+Maintainer: axgate
+Author: axgate
+Section: Tweaks
+Depends: mobilesubstrate
