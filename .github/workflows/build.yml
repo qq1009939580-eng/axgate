@@ -20,15 +20,15 @@ jobs:
         run: |
           brew install ldid || brew upgrade ldid
 
-      - name: Build
+      - name: Build dylib
         run: |
           make clean || true
-          make package FINALPACKAGE=1
+          make FINALPACKAGE=1
 
       - name: Show products
         run: |
-          find .theos/obj -name "*.dylib" -o -name "*.deb" | sort
-          lipo -info .theos/obj/AXGate.dylib 2>/dev/null || true
+          find .theos/obj -name "*.dylib" | sort
+          lipo -info .theos/obj/AXGate.dylib
 
       - uses: actions/upload-artifact@v4
         with:
@@ -36,5 +36,4 @@ jobs:
           path: |
             .theos/obj/**/AXGate.dylib
             .theos/obj/AXGate.dylib
-            packages/*.deb
-          if-no-files-found: warn
+          if-no-files-found: error
