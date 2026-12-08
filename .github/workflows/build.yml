@@ -16,6 +16,10 @@ jobs:
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
           echo "THEOS_MAKE_PATH=$HOME/theos/makefiles" >> "$GITHUB_ENV"
 
+      - name: Install ldid
+        run: |
+          brew install ldid || brew upgrade ldid
+
       - name: Build
         run: |
           make clean || true
@@ -24,12 +28,13 @@ jobs:
       - name: Show products
         run: |
           find .theos/obj -name "*.dylib" -o -name "*.deb" | sort
-          lipo -info .theos/obj/*/AXGate.dylib 2>/dev/null || true
+          lipo -info .theos/obj/AXGate.dylib 2>/dev/null || true
 
       - uses: actions/upload-artifact@v4
         with:
           name: AXGate-dylib
           path: |
             .theos/obj/**/AXGate.dylib
+            .theos/obj/AXGate.dylib
             packages/*.deb
           if-no-files-found: warn
